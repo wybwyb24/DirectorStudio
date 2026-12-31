@@ -2,9 +2,15 @@
 
 取景是一套运行在本机的三维预演工具。用普通话或文字描述布景，安排演员走位，再像摄影师一样边拍边移动、转头和跟焦。拍完可以回看原片，导出 MP4 和逐帧记录。
 
-**[下载 1.8 完整版](https://github.com/wybwyb24/DirectorStudio/releases/tag/v1.8)**　·　[两页图文说明](https://github.com/wybwyb24/DirectorStudio/releases/download/v1.8/DirectorStudio-v1.8-Guide.pdf)
+**[Mac 自动下载器](https://github.com/wybwyb24/DirectorStudio/archive/refs/tags/v1.8.zip)**　·　[完整版分卷](https://github.com/wybwyb24/DirectorStudio/releases/tag/v1.8)　·　[两页图文说明](https://github.com/wybwyb24/DirectorStudio/releases/download/v1.8/DirectorStudio-v1.8-Guide.pdf)
 
-## 取得完整版
+## Mac 自动下载
+
+[下载小工具 ZIP](https://github.com/wybwyb24/DirectorStudio/archive/refs/tags/v1.8.zip)，解压后双击 **下载取景完整版.command**。它会从本项目的 GitHub 发布页依次下载两卷并校验，把完整 ZIP 放在同一个文件夹。中断后重新双击可续传。
+
+双击生成的完整 ZIP，解压后双击 **打开摄影工作台.command**。下载器和工作台需要 Python 3.9 或更高版本。若系统不允许启动下载器，请用下面的手动方式。
+
+## 手动下载
 
 完整 ZIP 共 3.07 GB，含程序源码、本机模型、素材、示例、操作录屏和使用说明。下载前请给分卷、合并和解压预留约 10 GB 空间。
 
@@ -12,7 +18,7 @@
 2. 下载 [离线合并页](https://github.com/wybwyb24/DirectorStudio/releases/download/v1.8/DirectorStudio-Join.html)，用桌面版 Chrome 打开。选中两个分卷，通过校验后点「保存完整版 ZIP」。文件只在本机处理。
 3. 双击生成的 ZIP，进入解压后的文件夹。在 Mac 上双击 **打开摄影工作台.command**。如果网页没有自动打开，把终端显示的本机地址复制到 Chrome。
 
-也可以用支持分卷的解压工具打开 `.001`。仓库首页的 Code → Download ZIP 和发布页的 Source code 只含下载说明及辅助工具，完整工作台请从上面的发布附件获取。
+也可以用支持分卷的解压工具打开 `.001`。仓库首页的 Code → Download ZIP 和发布页的 Source code 只含下载器、说明和合并工具，完整工作台请从上面的发布附件获取。
 
 ## 试拍一场戏
 

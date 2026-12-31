@@ -1,0 +1,4 @@
+6092f55e033d492797919f42252f5928b30502be0c54f59dac36bfbe72df84ca  DirectorStudio-v1.8-full.zip.001
+21807bc9b6bb45bcafbe6b61c0bb98ebea9bc6ad53a644760e4677ed0f787341  DirectorStudio-v1.8-full.zip.002
+ae5883e861aa6c6cf4d8cfe8e111852168859c07e5c4776ef0b497d32892f35d  DirectorStudio-Join.html
+9699ff67ed52193d62e4fa9b4821489ed6bc1260f40c2bb2c7cc0e7567117e90  DirectorStudio-v1.8-Guide.pdf

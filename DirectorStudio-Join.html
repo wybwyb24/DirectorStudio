@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>取景 1.8 · 合并完整版</title>
+<style>
+:root{color-scheme:dark;--text:#f3f5f7;--light:#b5c5cf;--mint:#95dcc6;--gold:#ffce81;--edge:#344149}
+*{box-sizing:border-box}body{margin:0;background:#101418;color:var(--text);font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{width:min(710px,92vw);margin:clamp(24px,8vh,90px) auto 24px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:30px;color:#fff;font-weight:650;letter-spacing:.02em;border-bottom:1px solid var(--edge);padding-bottom:15px}
+header svg{width:34px;height:34px;flex:none}header small{margin-left:auto;color:var(--mint);font-weight:450;font-size:14px}
+h1{font-size:clamp(24px,5vw,36px);line-height:1.25;margin:0 0 10px}p{margin:0;color:var(--light)}section{margin:26px 0 16px;border:1.5px dashed #667885;border-radius:14px;background:#191f24;padding:clamp(18px,4vw,34px);transition:.16s}
+section.on{border-color:var(--gold);background:#22262a}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;margin-bottom:14px;padding:0 0 12px;border-bottom:1px solid var(--edge)}
+.row strong{font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.row span{margin-left:auto;font-size:14px;color:var(--light)}
+.row.good span{color:var(--mint)}.row.bad span{color:#ffaf9d}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+button,a{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;min-height:46px;background:var(--gold);color:#212121;border:0;line-height:1.5;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;padding:11px 23px;text-decoration:none}
+button:hover,a:hover{filter:brightness(1.08)}button:active,a:active{transform:translateY(1px)}button:disabled{opacity:.52;cursor:progress}
+button.secondary{background:#26343c;color:var(--text)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+progress{width:100%;height:9px;display:block;border:0;accent-color:var(--mint);background:#303c43;margin-bottom:12px;border-radius:6px;overflow:hidden}
+progress::-webkit-progress-bar{background:#303c43}progress::-webkit-progress-value{background:var(--mint)}
+#status{font-size:15px;min-height:25px}#status[data-state=ok]{color:var(--mint)}#status[data-state=bad]{color:#ffaf9d}
+footer{font-size:14px;line-height:1.75;color:var(--light);padding:2px 2px 22px}footer b{color:#eff4f5;font-weight:500}
+details{margin-top:14px}summary{cursor:pointer}code{display:block;color:var(--mint);overflow-wrap:anywhere;padding:6px 0 0;font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+ <defs>
+  <linearGradient id="gold" x1="0" y1="0" x2=".7" y2="1">
+   <stop stop-color="#ffe8b7"/><stop offset="1" stop-color="#edaf53"/>
+  </linearGradient>
+  <path id="blade" d="M14.4 11.765H32.736A16 16 0 0 1 30.768 27.644L25.2 18Z"/>
+  <mask id="iris">
+   <circle cx="18" cy="18" r="16" fill="white"/>
+   <path d="M14.4 11.765H21.6L25.2 18L21.6 24.235H14.4L10.8 18Z"/>
+   <g stroke="black" stroke-width="1.38">
+    <path id="cut" d="M14.4 11.765H35"/><use href="#cut" transform="rotate(60 18 18)"/><use href="#cut" transform="rotate(120 18 18)"/>
+    <use href="#cut" transform="rotate(180 18 18)"/><use href="#cut" transform="rotate(240 18 18)"/><use href="#cut" transform="rotate(300 18 18)"/>
+   </g>
+  </mask>
+ </defs>
+ <g mask="url(#iris)">
+  <circle cx="18" cy="18" r="16" fill="url(#gold)"/>
+  <g fill="#fff7e3" opacity=".18">
+   <use href="#blade"/><use href="#blade" transform="rotate(120 18 18)"/><use href="#blade" transform="rotate(240 18 18)"/>
+  </g>
+ </g>
+</svg>
+<span>取景　/　摄影工作台 1.8</span><small>仅在本机处理</small></header>
+<h1>合并完整版</h1>
+<p>把下载好的分卷一起拖到下方，或点按钮选择。顺序不限，缺少的分卷可以稍后补选。</p>
+<section id="area">
+<div id="list"></div>
+<input type="file" multiple id="input" hidden>
+<div class="actions"><button type="button" id="choose">选择分卷</button><a id="save" hidden>保存完整版 ZIP</a></div>
+<progress value="0" max="100" id="bar" aria-label="分卷校验进度"></progress>
+<p id="status" role="status" aria-live="polite">请选择 2 个分卷。文件会在此电脑上校验，不会上传。</p>
+</section>
+<footer>保存 ZIP 后双击解压，打开文件夹里的 <b>打开摄影工作台.command</b>。Mac 需安装 Python 3.9 或更高版本。请为合并和解压再留出约 7 GB 空间。原分卷会保留。
+<details><summary>查看完整文件的 SHA-256 校验值</summary><code>11e1722b15e225aafa9d934c9292cdce6d9c46f46aeb030d86645422c95b429b</code></details></footer>
+</main>
+<script>
+'use strict';
+const spec={"name": "取景-摄影工作台-v1.8-分享版.zip", "sha256": "11e1722b15e225aafa9d934c9292cdce6d9c46f46aeb030d86645422c95b429b", "bytes": 3072013510, "parts": [{"name": "DirectorStudio-v1.8-full.zip.001", "sha256": "6092f55e033d492797919f42252f5928b30502be0c54f59dac36bfbe72df84ca", "bytes": 1610612736, "chunks": ["6ba14570ee79f83882f90c54614a7692290f34a05906952026014061a589d2c3", "c98a13fafa515be8025fcbc20b4ab2b9a694f46b8993af4c053f5ff24163df18", "8271b745303bbeff1cfb0c3a77e16accaee81167578dac2b824b708a3a33e155", "b2351a5c5adedfeac6f61e574c912e2f77005fd97973c7ac5f6ff5b9f072e7c3", "015cf7437876bf1ef128734740c84094eed505ce3623db07e0a0f0e831333ae9", "9a822e8e9afdf032ea54eced3b2af2a6b0a4c3ae078cbf08ce764f5cba5cd287", "4f1493e3109ef05d40a05d121b1a8cd5c3d471fd1beeb7aa8b20e0bec493f0bd", "d0e17faa3001df74c904d94af9783fd9ae1c72f1850377455dc19682c23dad24", "e08baa83966e0b4f3ddd6fe5a8f7677fabcd27f71682c719fd81ecaaf9c50c2d", "5d282e36c6c2573f0eae098a7720fc88b5b3fb8073779169efc8dde58108258d", "aa428e2163536f1473964f27de7fc0464d56ab1928c8ef1393e6de3dfb20cf8a", "5b7fd0b60dc97bbb224cd8b5c3b847d3f58176d8c1c6cc6bc2b2e4f2affafed8", "897dff4b34293a09c29153a7798c29a214c6215d02746d1a4587d15232b40b12", "c4bf8a3a6d80b68ec0cbdda56d466eeb874e2eaaa8a4006bd638602debaa78ed", "1f22ef316f4a2b462c8d830ffc3ac2308e7bd13c182dbf5d43dc29ecb0202499", "3f01d3f3fe332559f72cee8480935a949a70fe42b820c07efe5bf367fe02b8c9", "c00e8256242be4bf8f8590f77906cd4ad94d17baac046468c8817b25c493f219", "ca0e8221ccd0d8eedb2bf1efa21b62d239a8f9244a93e32c68329ab6d8de42b0", "8c7fc2bc56bca034246da501a44a624246299fd6aeb038b7a7ff1aa9acec0a93", "e5fa4d993c8610d45e662e3751533cf25d920126a77006e671e3e001ddbcd9e4", "0630706568c17bd97ee7b85974d0c8551d1c3bd4220e13655d369992f17a5c6c", "825497833fc8926865dfc0a5fea6a79355979fdf9dd01c43aaa91afcde945561", "36409ac3507f2b0e3e595ffc43554aecde797342d40b89370806a1e7a46b0fb0", "185314fec224c6bdb330fac15c24cc68170499fd1f6dad93f5d5ce7eff883c74", "24671fcc23b014228c80d94acbbaa43e959d7679577adeadda536ac4c2d29ebe", "c9d9cf710426d325cddf46dcbc1990538f349d5d0b1fa05934b7ce4978bfaf92", "b25da800783a39be0faf6ebc2a2288ebc581346f366078b5f2ea7f403e50b431", "e654173bb08a9543c73ad569ab98c5d7b8f855c19d2a4c6de9f6a96ab9756260", "2d074b421e82e4d839b55032a5fb1d8216c07af0cd1c22fd7e8fbdf3c7633d0e", "e0464db1b89ae7010e6c0adf537ece687262e489fe5d9a715c4d69625005023c", "058246e324f50597e395de720c5af14d0de998cc345a0a2113955597cc33a840", "d869d71e1a4e5c60514cee75396cdf677a09696515c575a64cd949df3fe7ddd0", "bb215eed68c60f3652f015e2c7a3cf352ee719db94a45689d709c767b031c2ef", "ed500e234a64337338f1638e48485c0cbda1515bc51144411deab8ccb0f5b8e0", "615fdb7fa6466e4cc33f4badfae0062ac617442c77a8379a960167b71e89a376", "d2db6dae5665c1f829926a42338163b39bf0570a6718ed966bc416eed7429854", "87b25684645ac91c50d09817639b9815cb1bea9a948bfecc54d2592ca33721b7", "2d921cbf51c2c1b913646cd46bb84574bc3c1c3c603130a095b63bf23a5e4b95", "b9868e417bf6e2b4a72fc07a7736e68347ddc0785eeb83cae8ab4a48686a0295", "fa2a907449af8d16eceb4d6750d3cd0f0ce6cfb83abe0223066d02d5e5d9a1b5", "de853553d916e725737db88e00fc9105cb0818e693b3bbe91833e6d0b5ac63c2", "88b0a03013c004f22b2c5c88465818441004e3f0700d4c910ae65f84f8acff09", "296a681289e2535bc98e70572f22000866fb9ea45618ea8732e4dab5126d5fd9", "f52d668d2a255d1e47871f112bc344c2eaeb3d1348118ec2bbc6d3425635f064", "bef31a0320928835810453bdd7825e6afd5b112886d94aea598b5049c836a94f", "4c5671a11137d902612fd87652bb97319b28722fec70233364f22e9d8272d2e9", "bbdee89f4d534a3916c6717c6a7ef521c6660c5ac01bb4b4f9e8ffa78d88555d", "8e8da48b461489deef058a7aefecfec7d3b0ae88e968719d136ce1cf57dec9d7", "3571444de928c322a9d0332d1e5c760c630ee75e8ae4f8f75c4e05e3c2f43783", "cb9c7efb5e011c668170131322786d7f7182f04bd44331077042aae61d0bbecd", "f520a6c5c1be8835fcb89473861c16c45126d539864a752f60e20892b7137f3d", "85fcebb27eb54f45fe58a40cf41affb52cf2cbe3b440be2b69663d4ec90d4a33", "9e2343a341edd9bc796f8370380bc894c31cb3e78f1da665a47782a02d3823db", "3359ce9742e6eac304a46dad17f5b18e40b020607de62857e464d52654eb77d0", "a91ff404e04efa0a275d30a98c553e4344f8bf976ee4800d4010d3f3fd46d704", "d6f1a4794ebf8e3109f083530732a3c015d0cbc4cc8f64a8ad1bc35aebfbc166", "a40949dc075203cd5380578fe8e330e8e8a6276b3404ffb4ef612a7dbddbdb2b", "017db42978d8d9c427b7eabba40be2e1635fc410c6080a7630ec77c3097fa3dd", "f187093213ad11ec6b682a9c4450bb77396ad01439cdcaac28527c1be5826d6a", "6616890888f1fde73008d59ceb224f9332044c4354906d35e76d3e72bb94a720", "ad6f785023cdd76970ba5b797fb7eca3b3c1cf2e4b2fce8395cb7cb56a0e0f0f", "3ce944c23dbbf80ea6b22087261861deb417969f84c167d62382d558c0072288", "c34d99d5f2c9a40cc2edd1041df29811a3b1f22ee45cc39942e68163fc386b2b", "cca7732313f067818a210a5371f1a70958b429374cf8ce44fa3a94370fa7a7b9", "372babbe6c1518487729b77a3b495caa05cb5f13fc7e3a5b0cf5d40d945cec7d", "b55e8665712a9795b1db484878444b3b990d9afa941b13701c28092267116bb9", "307d099cefe78e921fd23faf38fe6e614026fde2abab970148726eb85de0355c", "bbf627e82bc50e3ca86bc539ef4b4848f4050ff7b6c39dcd7e7dc7ce22b073f1", "f1b51b4ece11f309732f3e8e4e4368ad9dcd14842a0f2e2e5f183d5b15c4405b", "408d2fa82ebf92f0618b4bcf12988f48585873ec84f022309009718541214f7b", "483776cc6fee3c36cbba56476c7d326c7830ad2bc0ca2e69b21728382a8f8818", "a3e90525f4ac8019786b3ee0e99acb1909b7e5dec5fe6986d213aad3ea633e48", "bc7b0e0b65cd2c0e95acd6cd1ed96897138b4670fd838059c0f9e07b102ba9d8", "d2ec1d573305a9a8d1a461df34da7b481e36e10316773c33f1fa29a2d2a82658", "c239b1fcd255bcccc3cd6cd75f30f0b9982ad1ff5cadcf50006ec7814126cd00", "93e2e828ecdf7352ea4be7b535b28b6c2ee4a3ccff6616cab66c20742efac1da", "348c2b765144236b5da10930313f9e3d5e797e6ad66a9dc6c45651f7b56ef9af", "8227506aa57202374be11a26fbe83317e678730d469e4b7abcff1d5abaf0c58c", "5f8fce674ff1379ae9d0674f3cfdf0402226327e785d473b779ed02753cecdd4", "18942c04a920e51eb836c33f84cced98048b619edb8f49d4c918c1104800fda1", "21f6a3f424e376ddd1f7a0566b37643fdce114b5e65ffa3bb75db3af7b3b3b7f", "778942c89dd980b28710edda476c7cd9309becfb3cc58434c9d303c0cc8a29d4", "65e01eb172d07e89041fde77c760ff53e213588b22a2bdb6316901d8ce7fda17", "ed5e6b63e33fabff84bb39841134004115e1094f31cf8e4249b4d951f84f0ac5", "24ba6eba5f3ee3a4ff27b814740acce753cebbdb6606438cb48ab566a756b474", "ba90033d63e880f93ac76b58171e428db0238600a020ef736b56f4ef20549464", "e8359db1f0790fb733c56501d174e5d0656508d5f14964c8c370404282c1de68", "6d4f40970c9f539c4b2763f450754f5b78b49867043d25e0ce4adb8a9daa0f86", "1332e593d67f2b201c03b5e2b38d21d0111c4cb9df816bd443b6fe09edfdc35a", "7c4497052cd387c9b3802ab23ac3de205403f31e76491e7f85ecc9763dcd5356", "cb9c8c13a0b7bf04ac61eab3575d655cd346f5acacb12b05d1008714e347d03b", "dba27e92bd881d1f75f2181d771b59e5633589e8a2ba2f72943607741db5b3ed", "2cceb17df43539c8d753deabbd00775db78c7d69dc0e68ab1979be0493828bb4", "b091186e78f2866a3431add9159f6c9919e3532fefb70ea5e20c1b10bbadb980", "a076dd04dca169872aa3c296b99bdb82c4778d0434718979d874acafb5e2b04c", "332cb9a675ce03586a429bf63eb52f528662b92e987e2bd4558d95bda550647b"]}, {"name": "DirectorStudio-v1.8-full.zip.002", "sha256": "21807bc9b6bb45bcafbe6b61c0bb98ebea9bc6ad53a644760e4677ed0f787341", "bytes": 1461400774, "chunks": ["1765c765de7c64ab79262e5e6eeb057f2dffea577eea795c3061676e830e62d2", "f45ac08e74f139d6c45df32305132c41bf5545c735d9d87517948e914ef64615", "4cec1895cff172cd96d4887336aa3d4dc9c3ff75fb0aa7d17759793b3655f601", "98ff39fd14d5bd27d46a24f146bed567d4a6c96b56608761e627491b68f4abb2", "8c813a04db296f8d20a111305a29aa4e27e77309f09d7be372fec69ac67beb15", "5b4fa56606f0801bb4db1d8d1bb6ddd169330bfc0a3f906b047e375091013359", "e7457839fbe8f801dca42a3e1e6bd8317af38af7a85b6046acfd3357c7a4f7e9", "1dad39076a1f817d959f020bd90077ed81c433e347615c325b6f37f557ac43a3", "5945f59c883c68c3088fe78a8f1bcf8323141282da16ee0dcbcb150aab01381f", "e1eca1873088d9e8227ab279e0ec67dae30a660ad362cbe326722d947fc7eb44", "ca4aa15009cca7b643a0b6bfc884a6ef624ba466f8d0c2b921edd5f77fa770f9", "e94472507609c38630d823400c58a75154f8b1bfea894aa232e9fec108a0bbe7", "b71004fe647b3cdf5d982a03ccf5e266bd47e5bd0085a8c36652f0312e2dfce5", "5beacbe4e651607ed625e603babfcd91d075bd65ca7b9c35bc4a794bed8839c7", "d60b56d7b96d14fdf5ada6498ae7b156e41307e6969e342d51e592431895abd3", "16c6bef39b1e3029d8e8873338a9aa5c1654f894d8122009988af9943dbf62a0", "37ce048a611996fbc4b622a2d5217054a73a978eacbf8aa92d1335dbbdc6054b", "c0952a06e8e61ac573d52cfda1c756c12f6d3bca66888f55dedb02e085a2833f", "ddc455571accbc7d524b345beff305a7acf20e75065260369af0b81a32cca0b2", "1503df437e0f23d8772e2bbcdbe15e9f24b7e0269b8991f130cbab97093e1d25", "0cadfa1df62e1e55240f78b969f106ee947d269639ef27c6e37d6c8418f04d9c", "12a9ce6aa3e11c810f0ccc04269903d8cb07057ba316614e1cfda2d9c5f575c0", "e30223d3604f4533b1168758e45a29558fbb87c1873e022ad2ec3dae936ec414", "1a4fac27b40e52b4e4c4d5399ba071cb76f791276545abccabf9971fe43a4601", "5e8d8eca07493b85631b22fa5b98933a678e1b10d30c4fca1c9d5b84602181c6", "9d85c00e1d5e6076f908063f71b46922aa442d32e43e6e60aa4fbf22f5b0b0a7", "ecc6826b58083afa03af6a59dddef5d5cebb14557a8fb51ac77fbba3e3688173", "33b850fdb06c4c7876305a7d81105ff3669540c37343668b145c87970848da84", "39f723b89d9f4538b4787a653b2b88117f772cc48fd047e907184ab633717465", "a8a0259995a74d35ed467816b2cde74a4e9768f158a7602d4e37a405a306d0a5", "dcf37b7a270fc3c82bf7d4e5d0f0d57132d6b6a5d441cea9b3cce3161dc6c3a0", "902ee6535406966f441519269cf6d52ad8332fe3879088a74ab0be86a9bba82b", "339765a84757566855e9c775d45ceeb50293d51b68a652b1c9e6712fe6e3e326", "f4a0926a8aa0abce38a7ddc43eea220cc76a200f06891ed0be4d120771787880", "166dc93adfb81e908bcb2d0fe99755ac6c4905107016fa6f73e0a3f8320d8088", "b2c62bf146270b857acbc8c5d578a899bb36b3ad554dac2a8d0fe44a23e0f6ca", "7d1fc4eb6ae140e86a5e6f8ad9b566b3fbee450d1467e57fcb417b0a4bcde23d", "282143b42acdf2516fa0ec00ea078fd2c9e0edf9be6896781aaa67a789449157", "6e6c7627e836199322daacbeab72f3e416fd57eb9352ae3dda900a302ed64a1f", "6ff3ecb7af5014964a2eb209da32cddea0a0363152b21eab2ae9e63e835f604f", "befed2a2dca9108c06565ac3ca361ca6cb3d3e966ad9cb5d13342ef3113170e0", "0f7f22575a6ea6607ae323218a38278c9effc009d300edbc9d4638cc35346824", "3d99c8f90ad45c3bcd9af11d80148156928d5bed12976659613effd3b57c82cf", "8fb8420f40fb47d18a3cd263854bf5b500a12315f975c93e465614bde03af676", "5ff8d962236895f371bd6b60b45fdb7e162e5ebc4fccd4cf32297f79bab931fc", "86504fb85c1727cde3614ff7085af4ebdd8120ca2b445ab4f47d0638e4b85ff3", "8c415381f2584be05edcb6b54a644936b3a3f5746c3ba122411f5d30c21a0a01", "067dbdc245a02a9f228ff121d9b6e569ae53290fe3576b1095bd3140492ca4d9", "7a24881932336ce646127e6ff15f8d7935104f55f0ff72ca1b7d722b2aff6935", "0f6f2de0ae7b2979616fecc89dcb9d1438ef17266141af59da96d200c28c23f3", "b32c4b69f92dca0f0ee5efea90f3927bca0d0fa07cc367bdcd451a583031cc0b", "cd0b8f5113f6f636ac4b0c2c3ff9797c7a3ef502b4e52a0993364087a60dee4a", "11a149a991fccd5bd656e83c680240105ea5220da29a5ba71ffaf07f5c42b211", "67df5131a4a2073e74bff4134f556b695ad02ef2282a64ee35049573d7f475df", "3b6cc6cd01c7d4cb8624828f51dffa266d6f64158aba8a99c5869f9c5187bf6f", "504d060f9bd961b616f1f3dbaa71d7a3e5371218d122a0600d6b12e9297d0337", "7b83efef88cc72e65934fcfb92d4b28c63b6b02ba8651656e4fe6ab82c6b297c", "93b793fb7a79ff1c57c6dca4b2db459eef9050c6105831ae4bd7c5ff3c173299", "9381e333e76fe6b24012563bd7092bb93427f638559fb5cfcf16a213b009f640", "ebfda8ae9b256ef5ae266aa5ef8171517436905896a05a525ea733d52b03ecc2", "836cef58882b62a9b9448b143e584febc43ec192aa640c680b5a4b8088dcaee5", "938f6f1525d279eb81dc93dca9c1386794717c903046f2219b32a8bb330ca8b5", "f38f8023a42ae610b1d36e72d863fde8b6d11ccf8325a654615644f45046d138", "5f559d68ce23f7d3984ef49cbec977954e9d50815cf76d5c71929061dd2340c0", "ab0b170dfd9f90d1d3d7f7946cf10154a2832aac857205c84be460b6f7b936d7", "57ba0eb6086d6f0543cd97cc8fd0824f46fe3fcbd9646563bbfaa90983dd6392", "74c8ce23eaf4865166667e9a5bfafa7d8524d7cc0d5e3b44163e0090898cd1b9", "9f7d86f4a327941be5322a4ceaf02d33807a0201b2b2a2ae8e514c6889ac7ff6", "b8f92d7b44d4d46d756aadee18e4d02566ccbd6f11c26bae0276e14826065326", "1d6e6322f2a96fe149f2613c87d155a9988bf066ac1ba0d9f00e140177d00517", "ced26a0f9a22f07f8ade73a33292c5d269ddc0b97ac6d3b62a245eae20b058a2", "92ffa3f51336ee817c3b3bbe062fded7594b141bef71fa7a76295938288eeac8", "e729f8aaa83686d9ee3a74c0266ea2e400f0ff169ce6f97a64a6a6111bc9ae7e", "32fcee054bdd108745ccfff186e565fe0ea49ee5b0c07fbaa02428048ddf0350", "9b2da8cbeaad4fa77ad23d4da5425e7e8039f22a97ba3b6d116769e709576df2", "6a6da9969a02fb4acb92c3a019583343973025b830760d874f3ebb221b1a4057", "61c7c651d721e36320f63087ef6f422a8f73a563c5d1d092ce356625ce905f4d", "4059c7a7979640d5f7f22bccef59cd05ac3ae8f9e36f3d2d8e8159151e72f1c3", "288ee88f6d93e527202b30eed3def61d4c171a5a5e53953dce7742e3092705fc", "54767db84736dfe719ffea025a6ca516664e456041753368c24a2d68c90ddf13", "c4bcaf2bc75ebf819d3e781301737af151e94f35a4e0d4e632a032c3223c4bc0", "5ccbcaac104dbcdbb9be6fed33bb5dca46b39b7e25b86e3c4c405efa60a339ac", "01d6198b2a7ea3295b0c9f8c76a0c4de77bcd9e9f8b1175e44cd49b99f341d54", "4451002abec040abf13023d80dff7e452a3186015273f5982ccaf98d572ffcf5", "6c587f4d7ae06d6899b08642c02305222e03c557e38ae559baa85642aed456de", "79b4a174a568a511460b49929353f64632f8ac6a0bc7717318b28fcb91fa2aab", "a21835dc02aeeef6162d6b28560ecb8de33700774f7eda37190de3672fcbbbf1", "35614b1ac627ece8d6d7286eb93ba9431ba290d21edc84cb9fb9b18e68bb29c5"]}]};
+const $=id=>document.getElementById(id);
+const list=$('list'), input=$('input'), area=$('area'), save=$('save'), choose=$('choose'), bar=$('bar'), statusLine=$('status');
+const chunks=16*1024*1024;
+const valid=new Map();
+const rows=spec.parts.map((vol,i)=>{
+ const row=document.createElement('div'), t=document.createElement('strong'), d=document.createElement('span');
+ row.className='row'; t.textContent=vol.name; d.textContent=(vol.bytes/1e9).toFixed(2)+' GB　待选择';
+ row.append(t,d);list.append(row);
+ return (text,kind='')=>{row.className='row '+kind; d.textContent=text;};
+});
+let busy=false, current=null;
+const say=(text,mode='')=>{statusLine.textContent=text;statusLine.dataset.state=mode;};
+const tag=i=>spec.parts[i].name.split('.').pop();
+const sum=()=>[...valid.values()].reduce((a,f)=>a+f.size,0);
+const percent=bytes=>100*bytes/spec.bytes;
+const missing=()=>spec.parts.map((p,i)=>i).filter(i=>!valid.has(i)).map(tag);
+async function verify(files){
+ if(busy||current||!files.length)return;
+ if(!window.crypto?.subtle){say('当前浏览器无法校验文件，请在桌面版 Chrome 中打开本页。','bad');return}
+ busy=true;choose.disabled=true;
+ let why='';
+ try{
+  for(const f of files){
+   const byName=spec.parts.findIndex(v=>v.name===f.name);
+   const bySuffix=spec.parts.findIndex((v,i)=>f.name.endsWith('.'+tag(i)));
+   const matching=spec.parts.map((v,i)=>v.bytes===f.size?i:-1).filter(i=>i>=0);
+   const idx=byName>=0?byName:bySuffix>=0?bySuffix:matching.length===1?matching[0]:-1;
+   if(idx<0){why='有文件不属于本次发布，请选择下列分卷。';continue}
+   if(valid.has(idx))continue;
+   const v=spec.parts[idx];
+   if(f.size!==v.bytes){rows[idx]('大小不符','bad');why='请重新下载分卷 '+tag(idx)+'，并等它下载完成。';continue}
+   let offset=0;
+   try{
+    for(const expected of v.chunks){
+     const bytes=await f.slice(offset,offset+chunks).arrayBuffer();
+     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+     if(hash!==expected)throw Error('文件校验不一致');
+     offset+=bytes.byteLength;
+     rows[idx]('校验中　'+Math.floor(offset*100/v.bytes)+'%');
+     bar.value=percent(sum()+offset);say('正在检查分卷 '+tag(idx)+'，请保留原文件。');
+    }
+    if(offset!==v.bytes)throw Error('分卷不完整');
+    valid.set(idx,f);rows[idx]('校验通过','good');
+   }catch(e){rows[idx]('读取或校验失败','bad');why='请重新下载分卷 '+tag(idx)+'，再点「选择分卷」补选。';}
+  }
+  bar.value=percent(sum());
+  if(valid.size===spec.parts.length){
+   const zip=new Blob(spec.parts.map((v,i)=>valid.get(i)),{type:'application/zip'});
+   if(zip.size!==spec.bytes)throw Error('合并后的文件大小不正确。');
+   current=URL.createObjectURL(zip); save.href=current; save.download=spec.name;
+   choose.hidden=true; save.hidden=false;
+   say('全部分卷校验通过。请点「保存完整版 ZIP」，完成前不要移动分卷或关闭页面。','ok');
+  }else{
+   say(why||('还需选择分卷 '+missing().join('、')+'。已校验的文件会保留。'),why?'bad':'');
+  }
+ }catch(e){say('合并未完成，请在桌面版 Chrome 中重新打开，检查分卷和剩余空间。','bad')}
+ finally{busy=false; choose.disabled=false; input.value='';}
+}
+choose.addEventListener('click',()=>input.click());
+input.addEventListener('change',()=>verify([...input.files]));
+document.addEventListener('dragover',e=>{e.preventDefault();if(!busy&&!current)area.classList.add('on')});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)area.classList.remove('on')});
+document.addEventListener('drop',e=>{e.preventDefault();area.classList.remove('on');verify([...e.dataTransfer.files])});
+</script>
+</body>
+</html>
