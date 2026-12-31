@@ -4,6 +4,10 @@
 
 **[Mac 自动下载器](https://github.com/wybwyb24/DirectorStudio/archive/refs/tags/v1.8.zip)**　·　[完整版分卷](https://github.com/wybwyb24/DirectorStudio/releases/tag/v1.8)　·　[两页图文说明](https://github.com/wybwyb24/DirectorStudio/releases/download/v1.8/DirectorStudio-v1.8-Guide.pdf)
 
+![站台夜戏的现场掌机画面，取景器下方有移机、速度、跟焦和录制控制](media/operator.webp)
+
+演员可以按走位表演，摄影师在录制中自己选择何时推近、转向和移焦。也可以预设滑轨、摇臂或机械臂，试走合适后再开机。
+
 ## Mac 自动下载
 
 [下载小工具 ZIP](https://github.com/wybwyb24/DirectorStudio/archive/refs/tags/v1.8.zip)，解压后双击 **下载取景完整版.command**。它会从本项目的 GitHub 发布页依次下载两卷并校验，把完整 ZIP 放在同一个文件夹。中断后重新双击可续传。
