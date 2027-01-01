@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Download and verify the official DirectorStudio 1.8 ZIP. Requires Python 3.9+."""
+"""Download and verify the official DirectorStudio 1.9 ZIP. Requires Python 3.9+."""
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from http.client import HTTPException
 import hashlib, os, socket, sys, time
 
-BASE = 'https://github.com/wybwyb24/DirectorStudio/releases/download/v1.8/'
+BASE = 'https://github.com/wybwyb24/DirectorStudio/releases/download/v1.9/'
 PARTS = (
-    ('DirectorStudio-v1.8-full.zip.001', 1610612736, '6092f55e033d492797919f42252f5928b30502be0c54f59dac36bfbe72df84ca'),
-    ('DirectorStudio-v1.8-full.zip.002', 1461400774, '21807bc9b6bb45bcafbe6b61c0bb98ebea9bc6ad53a644760e4677ed0f787341'),
+    ('DirectorStudio-v1.9-full.zip.001', 1660944384, '18044307ebd237bd2d52fcbd9b3f5a85bbec8bb9985d74be661a87445a366070'),
+    ('DirectorStudio-v1.9-full.zip.002', 1613639007, 'f0662d78e5e1cdfc4f6682b3beaca73c5989d96d1fe4fcfab9457d10d2a60092'),
 )
-OUTPUT = '取景-摄影工作台-v1.8-分享版.zip'
-SHA256 = '11e1722b15e225aafa9d934c9292cdce6d9c46f46aeb030d86645422c95b429b'
+OUTPUT = '取景-摄影工作台-v1.9.zip'
+SHA256 = '85e2f03a1a96c246d64f162daddc7ecdc41877e83466eeb23543ed8714044a5c'
 TOTAL = sum(p[1] for p in PARTS)
 CHUNK = 1024 * 1024
 
@@ -39,7 +39,7 @@ def get_part(f, start, part):
         f.seek(start)
         h = read_hash(f, pos)
         if pos < size:
-            headers = {'User-Agent': 'DirectorStudio-Downloader/1.8', 'Accept-Encoding': 'identity'}
+            headers = {'User-Agent': 'DirectorStudio-Downloader/1.9', 'Accept-Encoding': 'identity'}
             if pos:
                 headers['Range'] = 'bytes=%d-' % pos
             try:
@@ -104,7 +104,7 @@ def download(folder):
                     print('完整版已下载并通过校验，跳过下载。')
                     return out
         raise RuntimeError('已有同名文件，已保留。请先将其移到别处。')
-    partial = folder / '.DirectorStudio-v1.8-11e1722b15e2.partial'
+    partial = folder / '.DirectorStudio-v1.9-85e2f03a1a96.partial'
     if partial.is_symlink() or (partial.exists() and not partial.is_file()):
         raise RuntimeError('临时文件异常，请在新的文件夹内重试。')
     with os.fdopen(os.open(partial, os.O_CREAT | os.O_RDWR | getattr(os,'O_NOFOLLOW',0),0o600),'r+b') as f:
@@ -133,7 +133,7 @@ def download(folder):
 
 
 if __name__ == '__main__':
-    print('取景 1.8 · Mac 摄影工作台\n从 GitHub 下载 3.07 GB，下载与解压建议预留 7 GB。')
+    print('取景 1.9 · Mac 摄影工作台\n从 GitHub 下载 3.27 GB，下载与解压建议预留 9 GB。')
     try:
         saved = download(Path(__file__).resolve().parent)
     except KeyboardInterrupt:
